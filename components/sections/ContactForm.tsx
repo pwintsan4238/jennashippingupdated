@@ -42,7 +42,7 @@ export function ContactForm({ defaultType = "seafarer" }: { defaultType?: Inquir
       </div>
       <div>
         <label htmlFor="c-phone" className="field-label">Phone / Viber</label>
-        <input id="c-phone" name="phone" defaultValue={v.phone} type="tel" autoComplete="tel" placeholder="09 …" aria-invalid={fe.phone ? true : undefined} aria-describedby="c-reach" className="field-input" />
+        <input id="c-phone" name="phone" defaultValue={v.phone} type="tel" autoComplete="tel" aria-invalid={fe.phone ? true : undefined} aria-describedby="c-reach" className="field-input" />
         {fe.phone && <p className="field-error">{fe.phone}</p>}
       </div>
       <p id="c-reach" className="-mt-2 text-xs text-muted sm:col-span-2">Please give an email or a phone / Viber number (one is enough) so we can reply.</p>

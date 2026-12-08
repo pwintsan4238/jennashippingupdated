@@ -30,7 +30,7 @@ function CertInputs({ prefix, required }: { prefix: Prefix; required?: boolean }
   return (
     <>
       <Field name={`${prefix}.number`} label="Number" required={required} labelClassName={hide}>
-        <TextInput name={`${prefix}.number`} upper placeholder="Number" autoComplete="off" />
+        <TextInput name={`${prefix}.number`} upper autoComplete="off" />
       </Field>
       <Field name={`${prefix}.issue`} label="Date of issue" required={required} labelClassName={hide}>
         <DateInput name={`${prefix}.issue`} max={today} />
@@ -39,7 +39,7 @@ function CertInputs({ prefix, required }: { prefix: Prefix; required?: boolean }
         <DateInput name={`${prefix}.expiry`} min={issue || undefined} />
       </Field>
       <Field name={`${prefix}.authority`} label="Issuing authority" required={required} labelClassName={hide}>
-        <ComboInput name={`${prefix}.authority`} options={AUTHORITIES} upper placeholder="DMA" />
+        <ComboInput name={`${prefix}.authority`} options={AUTHORITIES} upper />
       </Field>
       {expiry && <div className="-mt-2 hidden lg:col-start-4 lg:block"><ExpiryBadge expiry={expiry} /></div>}
     </>
@@ -124,12 +124,12 @@ export function CertificatesSection() {
               </p>
               {"hasCapacity" in c && (
                 <Field name="certs.coc.capacity" label="Capacity / grade" labelClassName="text-xs">
-                  <ComboInput name="certs.coc.capacity" options={COC_CAPACITIES} placeholder="e.g. Chief Engineer (Unlimited)" />
+                  <ComboInput name="certs.coc.capacity" options={COC_CAPACITIES} />
                 </Field>
               )}
               {"customLabel" in c && (
                 <Field name="certs.other.label" label="Certificate name" labelClassName="text-xs">
-                  <TextInput name="certs.other.label" placeholder="e.g. GOC, Tanker DCE" />
+                  <TextInput name="certs.other.label" />
                 </Field>
               )}
             </div>

@@ -36,10 +36,10 @@ export function PersonalSection({
 
         <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2 xl:grid-cols-3">
           <Field name="personal.englishName" label="English name" required className="sm:col-span-2 xl:col-span-1">
-            <TextInput name="personal.englishName" upper autoComplete="name" placeholder="NAY LIN SOE" />
+            <TextInput name="personal.englishName" upper autoComplete="name" />
           </Field>
           <Field name="personal.chineseName" label="Chinese name" hint="Optional">
-            <TextInput name="personal.chineseName" placeholder="中文名" />
+            <TextInput name="personal.chineseName" />
           </Field>
           <Field name="personal.positionApplied" label="Position applied" required>
             <Select name="personal.positionApplied" options={POSITIONS} />
@@ -49,17 +49,17 @@ export function PersonalSection({
             <DateInput name="personal.dob" min={minDob} max={maxDob} />
           </Field>
           <Field name="personal.placeOfBirth" label="Place of birth" required>
-            <TextInput name="personal.placeOfBirth" upper placeholder="YANGON" />
+            <TextInput name="personal.placeOfBirth" upper />
           </Field>
           <Field name="personal.bloodType" label="Type of blood" required>
             <Select name="personal.bloodType" options={BLOOD_TYPES} />
           </Field>
 
           <Field name="personal.heightCm" label="Height (cm)" required>
-            <TextInput name="personal.heightCm" inputMode="decimal" placeholder="173" />
+            <TextInput name="personal.heightCm" inputMode="decimal" />
           </Field>
           <Field name="personal.weightKg" label="Weight (kg)" required>
-            <TextInput name="personal.weightKg" inputMode="decimal" placeholder="91" />
+            <TextInput name="personal.weightKg" inputMode="decimal" />
           </Field>
           <Field name="personal.boilerSuit" label="Boiler suit" required>
             <Select name="personal.boilerSuit" options={BOILER_SUITS} />
@@ -69,29 +69,29 @@ export function PersonalSection({
             <Select name="personal.shoeSize" options={SHOE_SIZES} />
           </Field>
           <Field name="personal.nextOfKin" label="Next of kin" required>
-            <TextInput name="personal.nextOfKin" upper placeholder="DAW LIN LIN HTET" />
+            <TextInput name="personal.nextOfKin" upper />
           </Field>
           <Field name="personal.relationship" label="Relationship" required>
-            <ComboInput name="personal.relationship" options={RELATIONSHIPS} upper placeholder="WIFE" />
+            <ComboInput name="personal.relationship" options={RELATIONSHIPS} upper />
           </Field>
         </div>
       </div>
 
       <div className="mt-6 grid gap-x-5 gap-y-4 sm:grid-cols-2 xl:grid-cols-3">
         <Field name="personal.address" label="Address" required className="sm:col-span-2 xl:col-span-3">
-          <TextArea name="personal.address" rows={2} placeholder="No.538, Nga Moe Yeiak (4) Street, Thingangyun Tsp, Yangon" />
+          <TextArea name="personal.address" rows={2} />
         </Field>
 
         <NrcField />
 
         <Field name="personal.mobile" label="Mobile no." required>
-          <TextInput name="personal.mobile" type="tel" inputMode="tel" autoComplete="tel" placeholder="09 782945494" />
+          <TextInput name="personal.mobile" type="tel" inputMode="tel" autoComplete="tel" />
         </Field>
         <Field name="personal.homePhone" label="Home phone no." hint="Optional">
-          <TextInput name="personal.homePhone" type="tel" inputMode="tel" placeholder="01 234567" />
+          <TextInput name="personal.homePhone" type="tel" inputMode="tel" />
         </Field>
         <Field name="personal.email" label="Email" required>
-          <TextInput name="personal.email" type="email" autoComplete="email" placeholder="name@example.com" />
+          <TextInput name="personal.email" type="email" autoComplete="email" />
         </Field>
       </div>
     </SectionCard>
@@ -124,7 +124,6 @@ function NrcField() {
         <input
           aria-label="Township code"
           aria-invalid={errTown ? true : undefined}
-          placeholder="MaLaMa"
           autoComplete="off"
           {...register("personal.nrc.township")}
           className="field-input"
@@ -139,7 +138,6 @@ function NrcField() {
         <input
           aria-label="NRC 6-digit number"
           aria-invalid={errNum ? true : undefined}
-          placeholder="133870"
           inputMode="numeric"
           maxLength={6}
           {...register("personal.nrc.number")}
@@ -157,7 +155,7 @@ function NrcField() {
               Will be saved as <strong className="font-mono text-ink">{preview}</strong>
             </>
           ) : (
-            "Format: 10/MaLaMa(N)133870"
+            "Enter it exactly as written on your NRC card."
           )}
         </p>
       )}

@@ -42,20 +42,20 @@ function Entry({ index, count, onRemove, onMove }: { index: number; count: numbe
 
       <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
         <Field name={`${base}.company`} label="Name of company" required className="sm:col-span-2">
-          <TextInput name={`${base}.company`} upper placeholder="Company / manning agent" />
+          <TextInput name={`${base}.company`} upper />
         </Field>
         <Field name={`${base}.vessel`} label="Name of vessel" required>
-          <TextInput name={`${base}.vessel`} upper placeholder="MV HIRYU MARU" />
+          <TextInput name={`${base}.vessel`} upper />
         </Field>
         <Field name={`${base}.vesselType`} label="Type of vessel" required>
-          <ComboInput name={`${base}.vesselType`} options={VESSEL_TYPES} upper placeholder="GENERAL CARGO" />
+          <ComboInput name={`${base}.vesselType`} options={VESSEL_TYPES} upper />
         </Field>
 
         <Field name={`${base}.flag`} label="Flag" required>
-          <ComboInput name={`${base}.flag`} options={FLAGS} upper placeholder="PANAMA" />
+          <ComboInput name={`${base}.flag`} options={FLAGS} upper />
         </Field>
         <Field name={`${base}.grt`} label="GRT">
-          <TextInput name={`${base}.grt`} inputMode="numeric" placeholder="1498" />
+          <TextInput name={`${base}.grt`} inputMode="numeric" />
         </Field>
         <PowerField base={base} />
         <Field name={`${base}.tradingArea`} label="Trading area" required>
@@ -72,7 +72,7 @@ function Entry({ index, count, onRemove, onMove }: { index: number; count: numbe
           <DateInput name={`${base}.signOff`} min={signOn || undefined} max={today} />
         </Field>
         <Field name={`${base}.remarks`} label="Remarks">
-          <input {...register(`${base}.remarks`)} className="field-input" placeholder="Optional" />
+          <input {...register(`${base}.remarks`)} className="field-input" />
         </Field>
       </div>
     </article>
@@ -92,7 +92,6 @@ function PowerField({ base }: { base: `seaService.${number}` }) {
           id={`${base}-power`}
           {...register(`${base}.power`)}
           inputMode="numeric"
-          placeholder="1324"
           aria-invalid={error ? true : undefined}
           className="field-input rounded-r-none"
         />

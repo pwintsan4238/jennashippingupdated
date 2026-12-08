@@ -26,16 +26,16 @@ export function SchoolSection() {
             )}
             <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
               <Field name={`schools.${i}.name`} label="Name of school" required className="sm:col-span-2 lg:col-span-1">
-                <TextInput name={`schools.${i}.name`} upper placeholder="I.T.C (THANLYIN)" />
+                <TextInput name={`schools.${i}.name`} upper />
               </Field>
               <Field name={`schools.${i}.speciality`} label="Speciality" required>
-                <TextInput name={`schools.${i}.speciality`} upper placeholder="MECHANICAL" />
+                <TextInput name={`schools.${i}.speciality`} upper />
               </Field>
               <Field name={`schools.${i}.graduationYear`} label="Year of graduation" required>
                 <YearSelect name={`schools.${i}.graduationYear`} />
               </Field>
               <Field name={`schools.${i}.diploma`} label="Type of diploma held" required>
-                <TextInput name={`schools.${i}.diploma`} upper placeholder="I.T.C (MECHANICAL)" />
+                <TextInput name={`schools.${i}.diploma`} upper />
               </Field>
             </div>
           </div>
