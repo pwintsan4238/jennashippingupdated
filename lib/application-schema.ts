@@ -36,7 +36,7 @@ const nrcSchema = z.object({
   township: z
     .string()
     .trim()
-    .regex(/^[A-Za-z]{3,12}$/, "Letters only, e.g. MaLaMa"),
+    .regex(/^[A-Za-z]{3,12}$/, "Letters only (the township code on your NRC)"),
   type: z.enum(NRC_TYPES.map((t) => t.value) as [string, ...string[]], { error: REQUIRED }),
   number: z.string().trim().regex(/^\d{6}$/, "6 digits"),
 });
@@ -60,7 +60,7 @@ const personalSchema = z
     mobile: z
       .string()
       .trim()
-      .refine((v) => MOBILE.test(stripPhone(v)) || INTL_MOBILE.test(stripPhone(v)), "e.g. 09 782945494, or with country code +65 8123 4567"),
+      .refine((v) => MOBILE.test(stripPhone(v)) || INTL_MOBILE.test(stripPhone(v)), "Enter a valid mobile number (start with + and the country code if it is not a Myanmar number)"),
     email: z.email("Invalid email address"),
     nrc: nrcSchema,
   })
